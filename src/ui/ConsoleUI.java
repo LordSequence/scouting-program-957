@@ -16,7 +16,7 @@ public final class ConsoleUI {
     public static class MainMenu{
         // Implementation of MainMenu class
         public static JTextField yearSearchMain = new JTextField(10);
-        public static JLabel titleLabel = new JLabel("Hive Mind");
+        public static JLabel titleLabel = new JLabel("To be named...");
         static{
         titleLabel.setFont(new Font("Arial", Font.BOLD, 84));
         titleLabel.setForeground(Color.YELLOW);
@@ -50,23 +50,39 @@ public final class ConsoleUI {
     }
 
     public static class SettingsMenu{
-        // Implementation of SettingsMenu class
+        
     }
 
     public static class TeamsListMenu{
-        // Implementation of TeamsListMenu class
+    
     }
 
     public static class RegionsMenu{
-        // Implementation of RegionsMenu class
+        
     }
 
     public static class EventsMenu{
-        // Implementation of EventsMenu class
+        
     }
 
     public static class TeamDataMenu{
-        // Implementation of TeamDataMenu class
+        
+    }
+
+    public static class MathDataMenu{
+
+    }
+
+    public static class YearDataMenu{
+
+    }
+
+    public static class ImportDataMenu{
+
+    }
+
+    public static class ExportDataMenu{
+
     }
 
 
