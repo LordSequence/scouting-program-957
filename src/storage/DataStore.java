@@ -6,34 +6,43 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.core.exc.StreamReadException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.MappingIterator;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.RuntimeJsonMappingException;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 
 //import model.Team;
-//Reminder to add a 0,0 spot for team number to help with searching for data!.
 public class DataStore {
-    public static List<List<Integer>> getData(String path, int teamNum) throws StreamReadException, DatabindException, IOException{
+    public static List<List<Integer>> getTeamData(String path, int teamNum) throws StreamReadException, DatabindException, IOException{
         ObjectMapper mapper = new ObjectMapper();
-        Reader reader = Files.newBufferedReader(Paths.get(path));
-        MappingIterator<List<List<Integer>>> iterator = mapper.readerFor(List.class).readValues(reader);
-        List<List<Integer>> data;
-        while(iterator.hasNext()){
-            try {
-                List<List<Integer>> currentList = (List<List<Integer>>) iterator.next();
-            if(currentList.get(0).get(0) == teamNum){
-                data = currentList;
-                return data;
+        boolean foundCorruptData = false;
+        try (Reader reader = Files.newBufferedReader(Paths.get(path));
+             MappingIterator<List<List<Integer>>> iterator = mapper.readerFor(new TypeReference<List<List<Integer>>>() {}).readValues(reader);){
+            List<List<Integer>> data;
+            while(iterator.hasNext()){
+                try {
+                    List<List<Integer>> currentList = iterator.next();
+                    if(currentList.get(0).get(0) == teamNum){
+                        data = currentList;
+                        return data;
+                }
+                } catch (ClassCastException | RuntimeJsonMappingException e) {
+                    foundCorruptData = true;
+                    break;
+                }
             }
-            } catch (ClassCastException e) {
-                Runtime.getRuntime().halt(1);
-            }
+        }
+        if(foundCorruptData){
+            //Erase bad data?
+            System.exit(1);
         }
         return null;
     }
 
-    public static void saveData(ArrayList<ArrayList<Integer>> data, String file) throws IOException{
+    public static void saveTeamData(ArrayList<ArrayList<Integer>> data, String file) throws IOException{
         ObjectMapper mapper = new ObjectMapper();
         ArrayNode arraynode = (ArrayNode) mapper.readTree(file);
         arraynode.addPOJO(data);

@@ -19,10 +19,9 @@ public class Team implements Serializable{
     //where it stores a corresponding String that functions as a descriptive 
     //label of each measure.
     public ArrayList<ArrayList<Integer>> gameYears = new ArrayList<>();
-    ArrayList<Integer> zeroArray = new ArrayList<>();
+    ArrayList<Integer> numberArray = new ArrayList<>();
     {
-        zeroArray.add(0);
-        gameYears.add(zeroArray);
+        gameYears.add(numberArray);
     }
     /*Note that gameYears can only store an integer rating of quantitative data point*/
     public ArrayList<ArrayList<String>> gameDicts = new ArrayList<>();
